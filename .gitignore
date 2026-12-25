@@ -1,0 +1,10 @@
+jars/
+*.jar
+*.part
+metastore_db/
+derby.log
+spark-warehouse/
+.aws/
+.env
+.DS_Store
+.idea/
