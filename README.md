@@ -12,7 +12,6 @@ customers + orders -> data quality checks -> customer_orders_summary -> data qua
 | File | What it does |
 |---|---|
 | `run.sh` + `job.py` | Lineage **and** data quality: creates two tables, checks them, builds an aggregate, checks it |
-| `run_spark_sql_local.sh` + `create_tables_spark.sql` | Lineage only, in plain Spark SQL |
 | `download_jars.py` | Downloads the JARs into `jars/` |
 | `clean_up.sh` | Deletes the tables and namespaces |
 
@@ -91,19 +90,11 @@ The rules are written in [DQDL](https://docs.aws.amazon.com/glue/latest/dg/dqdl.
 aws glue list-data-quality-results --region <region> --max-results 10
 ```
 
-### Lineage only, with Spark SQL
-
-```bash
-./run_spark_sql_local.sh -f create_tables_spark.sql
-```
-
-This creates its tables in the `test` namespace. Each run inserts the sample rows again.
-
 ### Clean up
 
 ```bash
 ./clean_up.sh               # the namespace run.sh creates
-./clean_up.sh test          # the namespace the SQL script creates
+./clean_up.sh my_namespace  # any other namespace
 ```
 
 It lists the tables and asks before deleting. Published lineage and data quality results are not removed.
